@@ -51,7 +51,7 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webki
 h1{margin:0;font:700 26px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 #sync{margin:0;font-size:13px;line-height:1.25;color:var(--muted);text-align:right}
 #sync[data-mode="off"]{color:var(--warn)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font:600 18px/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase}
 .tabs a small{font:500 11px/1 var(--body);letter-spacing:.06em;color:var(--muted)}
 .tabs a[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -65,6 +65,9 @@ h1{margin:0;font:700 26px/1 var(--display);letter-spacing:.03em;text-transform:u
 .backup button.plain{background:var(--surface);color:var(--ink)}
 .backup textarea{min-height:70px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:400 14px/1.3 var(--body);padding:8px}
 .backup p{margin:0;font-size:14px;color:var(--muted)}
+.part{margin:10px 0 0;font:700 22px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.part span{color:var(--accent);margin-left:8px}
+.part + .sub{margin-top:-8px}
 .dayhead{display:flex;flex-direction:column;gap:4px}
 h2{margin:0;font:700 30px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
 h2 span{color:var(--accent);margin-left:8px}
@@ -136,6 +139,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
       <a id="tab-gym-a" role="tab" href="#gym-a"><small>Tue</small>Gym A</a>
       <a id="tab-run" role="tab" href="#run"><small>Thu</small>Run</a>
       <a id="tab-gym-b" role="tab" href="#gym-b"><small>Sat</small>Gym B</a>
+      <a id="tab-extra" role="tab" href="#extra"><small>More</small>Extra</a>
       <a id="tab-rules" role="tab" href="#rules"><small>How</small>Rules</a>
     </nav>
   </header>
@@ -149,7 +153,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
         <p class="sub">About 60 minutes. Exercises 1 to 5 carry most of the result, so do those even on a short day.</p>
       </div>
       <p class="note ramp" hidden></p>
-      <div class="list"></div>
+      <div class="list" id="list-gym-a"></div>
     </section>
 
     <section id="p-run" class="panel" role="tabpanel" aria-labelledby="tab-run" hidden>
@@ -198,11 +202,25 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
         <p class="sub">About 60 minutes. Pull-ups and dips share station 24: do one set of each in turn.</p>
       </div>
       <p class="note ramp" hidden></p>
-      <div class="list"></div>
+      <div class="list" id="list-gym-b"></div>
       <div class="block">
         <h3>Optional finisher, 6 minutes</h3>
         <p>Kettlebell swings with the 16 kg: 30 seconds on, 30 seconds off. Only if you still have something left.</p>
       </div>
+    </section>
+
+    <section id="p-extra" class="panel" role="tabpanel" aria-labelledby="tab-extra" hidden>
+      <div class="dayhead">
+        <h2>Extra<span>Optional</span></h2>
+        <p class="sub">Only on top of Tuesday, Thursday and Saturday, never instead of them. Best on Sunday or Monday. Keep one full rest day a week.</p>
+      </div>
+      <p class="note ramp" hidden></p>
+      <h3 class="part">Extra 1<span>Arms and shoulders</span></h3>
+      <p class="sub">About 40 minutes. Light on the big muscles, so it does not spoil Tuesday or Saturday.</p>
+      <div class="list" id="list-extra-1"></div>
+      <h3 class="part">Extra 2<span>Legs and core</span></h3>
+      <p class="sub">About 35 minutes. Not on the day before a run.</p>
+      <div class="list" id="list-extra-2"></div>
     </section>
 
     <section id="p-rules" class="panel" role="tabpanel" aria-labelledby="tab-rules" hidden>
@@ -219,6 +237,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
         <div><dt>Fixing a mistake</dt><dd>Tap the field and type the right number. Empty all fields of an exercise to remove it. For an earlier day, set Logging for to that date first.</dd></div>
         <div><dt>Machine taken</dt><dd>Do the next exercise on the list and come back to it. Same exercises every week, so the numbers compare.</dd></div>
         <div><dt>Where the log lives</dt><dd>Only on this phone, inside this app. No account and no internet needed. Send yourself a backup now and then, so a lost phone does not lose the log.</dd></div>
+        <div><dt>Extra days</dt><dd>The Extra tab has two optional sessions for weeks when you want more. A second easy run still does more for your fitness than either of them.</dd></div>
         <div><dt>Short on time</dt><dd>Do exercises 1 to 5 and leave.</dd></div>
         <div><dt>A bad stretch</dt><dd>If most numbers drop two sessions in a row, take one light week: 2 sets, same weights.</dd></div>
         <div><dt>Food and sleep</dt><dd>Protein 140 to 170 g a day in total, creatine 3 to 5 g daily, 7 hours of sleep or more.</dd></div>
@@ -291,6 +310,32 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
         how: 'Salter cable tower, both pulleys at the bottom, cables crossed, both arms at once. Lift to shoulder height.'},
       {id: 'knee-raise', name: 'Knee Raises', sets: 3, lo: 10, hi: 15, rest: '60 s', unit: 'add', step: 'straighten the legs, or hold a light dumbbell between the feet',
         how: 'Station 24, back on the pad. Knees above the hips, no swinging.'}
+    ],
+    'extra-1': [
+      {id: 'pulldown-under', icon: 'lat-pulldown', name: 'Lat Pulldown, palms facing you', sets: 3, lo: 8, hi: 12, rest: '90 s', unit: 'kg', step: PIN,
+        how: 'Evo machine, hands shoulder width, palms toward your face. Pull to the upper chest. Back and biceps together.'},
+      {id: 'cable-fly', name: 'Cable Crossover Fly', sets: 3, lo: 12, hi: 15, rest: '60 s', unit: 'kg', step: PIN,
+        how: 'Both pulleys high, one step forward. Arms slightly bent, bring the hands together in front of the hips.'},
+      {id: 'rear-fly', icon: 'pec-fly', name: 'Peck Back, reverse fly', sets: 3, lo: 12, hi: 15, rest: '60 s', unit: 'kg', step: PIN,
+        how: 'Sit facing the pad, chest against it. Open the arms out and back, pause, return slowly. For the back of the shoulders.'},
+      {id: 'side-raise', name: 'Cable Side Raise', sets: 3, lo: 12, hi: 15, rest: '45 s', unit: 'kg', step: PIN,
+        how: 'Same as Saturday: Salter cable tower, both pulleys at the bottom, cables crossed. Lift to shoulder height.'},
+      {id: 'cable-curl', name: 'Cable Curl', sets: 3, lo: 10, hi: 15, rest: '45 s', unit: 'kg', step: PIN,
+        how: 'Salter cable tower, bottom pulley, straight bar or rope. Elbows at your sides, no leaning back.'},
+      {id: 'tri-ext', name: 'Overhead Rope Extension', sets: 3, lo: 10, hi: 15, rest: '45 s', unit: 'kg', step: PIN,
+        how: 'Salter cable tower, top pulley, rope. Face away, hands behind the head, straighten the arms forward. Elbows stay close to the ears.'}
+    ],
+    'extra-2': [
+      {id: 'leg-ext', name: 'Leg Extension', sets: 3, lo: 12, hi: 15, rest: '60 s', unit: 'kg', step: PIN,
+        how: 'Same as Saturday. Hold the top for one second. Slow on the way down.'},
+      {id: 'leg-curl', name: 'Leg Curling', sets: 3, lo: 10, hi: 15, rest: '60 s', unit: 'kg', step: PIN,
+        how: 'Same as Tuesday. Hips pressed into the pad. Two seconds on the way down.'},
+      {id: 'lower-back', name: 'Lower Back Machine', sets: 3, lo: 12, hi: 15, rest: '60 s', unit: 'kg', step: PIN,
+        how: 'Pad across the upper back. Lean back until the body is straight, no further. Slow and controlled.'},
+      {id: 'kb-swing', name: 'Kettlebell Swings', sets: 4, lo: 15, hi: 20, rest: '60 s', unit: 'kg', step: 'there is no heavier bell, so shorten the rest to 45 s',
+        how: 'The 16 kg. Hinge at the hips, snap them forward, the bell floats to chest height. Type 16 as the weight.'},
+      {id: 'torsion', name: 'Torsion Machine', sets: 2, lo: 12, hi: 15, rest: '45 s', unit: 'kg', step: PIN,
+        how: 'Turn from the waist, hips still. Count the reps per side and log one side.'}
     ]
   };
 
@@ -314,7 +359,13 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
     'back-ext': {m: 'M16.5 37L25 28.5M21 33L26 44M5 44H36' + ring(8.5, 35.5, 2), b: 'M9.5 39.5L22 27L32 17M30.5 18.8L27 23.5L30.5 25', h: [36, 13]},
     'leg-ext': {m: 'M10 17.5L12 32H24M17 32V42M7 42H34M27 35.5L39 31.5' + ring(35.2, 24.3, 2.3), b: 'M13.5 18.5L15.5 31L26.5 31.5L38 27.5M14 20L18.5 29', h: [12.7, 12.8]},
     'side-raise': {m: 'M7.5 15.5L40 43M40.5 15.5L8 43M4 43H44', b: 'M24 14.5V29M24 29L20 42M24 29L28 42M24 16L15.5 17.5L7.5 15M24 16L32.5 17.5L40.5 15', h: [24, 9]},
-    'knee-raise': {m: 'M9 44V5M12.5 11V29M12.5 23H26V18.5M5 44H24', b: 'M16.5 14V30L28 28L29 38.5M16.8 15.5L17.5 21.5H25.5', h: [17, 8.5]}
+    'knee-raise': {m: 'M9 44V5M12.5 11V29M12.5 23H26V18.5M5 44H24', b: 'M16.5 14V30L28 28L29 38.5M16.8 15.5L17.5 21.5H25.5', h: [17, 8.5]},
+    'cable-fly': {m: 'M5 44V5M43 44V5M5 7L16 27M43 7L32 27', b: 'M24 14.5V29M24 29L20 42M24 29L28 42M24 16L15 20L16.5 27.5M24 16L33 20L31.5 27.5', h: [24, 9]},
+    'cable-curl': {m: 'M39 43V6M36 16H42V30H36ZM7 43H45M38 41L26.5 19.5', b: 'M17.5 15L16.5 28M16.5 28L14 42M16.5 28L20 42M17.5 16.5L19 25L26 19', h: [18.5, 9.3]},
+    'tri-ext': {m: 'M8 43V5H14L20 8M5 16H11V30H5ZM4 43H40', b: 'M28 18L24.5 30M24.5 30L20.5 42M24.5 30L30 42M28 18.5L26 9.5L20 8', h: [31.5, 13.5]},
+    'lower-back': {m: 'M12 34H24M18 34V43M8 43H36M9.5 24L15 34' + ring(9.5, 21.5, 2.3), b: 'M13.5 20L17 32.5H27.5L29 41.5M14 21.5L18.5 25.5L15.5 27.5', h: [12.3, 14.3]},
+    'kb-swing': {m: 'M7 43H40M29.6 18.2H33.4' + ring(31.5, 21.8, 3.6), b: 'M18 15L17 28M17 28L14 42M17 28L20.5 42M18 16.5L28 18', h: [19, 9.3]},
+    'torsion': {m: 'M11 29A13 5 0 0 0 37 29M37 29L33.5 27.5M37 29L38 25.5M12 42H36', b: 'M24 16V31M24 31L18.5 33.5V41M24 31L29.5 33.5V41M24 17.5L17 21L20.5 25.5M24 17.5L31 21L27.5 25.5', h: [24, 10.4]}
   };
   var NS = 'http://www.w3.org/2000/svg';
   function pic(id) {
@@ -413,11 +464,11 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
     return i;
   }
   function build(key) {
-    var list = document.querySelector('#p-' + key + ' .list');
+    var list = document.getElementById('list-' + key);
     PLAN[key].forEach(function (ex, i) {
       var card = el('article', 'card');
       var plate = el('header', 'plate');
-      plate.appendChild(pic(ex.id));
+      plate.appendChild(pic(ex.icon || ex.id));
       var h3 = el('h3');
       h3.appendChild(el('span', 'no', String(i + 1)));
       h3.appendChild(document.createTextNode(' ' + ex.name));
@@ -434,11 +485,11 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
 
       var log = el('div', 'log');
       var ph = ex.unit === 'add' ? '+kg' : ex.unit === 'side' ? 'kg/side' : 'kg';
-      var kg = field('kg-' + ex.id, 'kg', 'decimal', ph, ex.name + ', weight');
+      var kg = field('kg-' + key + '-' + ex.id, 'kg', 'decimal', ph, ex.name + ', weight');
       log.appendChild(kg); log.appendChild(el('span', 'x', 'x'));
       var reps = [];
       for (var s = 1; s <= ex.sets; s++) {
-        var r = field('r-' + ex.id + '-' + s, 'rep', 'numeric', 'set ' + s, ex.name + ', reps in set ' + s);
+        var r = field('r-' + key + '-' + ex.id + '-' + s, 'rep', 'numeric', 'set ' + s, ex.name + ', reps in set ' + s);
         reps.push(r); log.appendChild(r);
       }
       body.appendChild(log);
@@ -457,7 +508,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
       list.appendChild(card);
 
       var c = {ex: ex, kg: kg, reps: reps, dose: dose, lastV: lastV, hintV: hintV, state: state, hist: hist, det: det};
-      cards[ex.id] = c;
+      cards[key + ':' + ex.id] = c;                 // one exercise can sit in two sessions and shares its log
       [kg].concat(reps).forEach(function (inp) { inp.addEventListener('input', function () { onEdit(c); }); });
       det.addEventListener('toggle', function () { if (det.open) drawHist(c); });
     });
@@ -534,7 +585,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
   }
 
   // ---------- tabs
-  var TABS = ['gym-a', 'run', 'gym-b', 'rules'];
+  var TABS = ['gym-a', 'run', 'gym-b', 'extra', 'rules'];
   var BY_DAY = ['gym-a', 'gym-a', 'gym-a', 'run', 'run', 'gym-b', 'gym-b'];   // Sun..Sat: today's or the next session
   function show() {
     var h = (location.hash || '').slice(1);
@@ -549,6 +600,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
       var p = document.getElementById('p-' + h);
       p.insertBefore(bar, h === 'run' ? document.getElementById('run-log') : p.children[1]);
     }
+    refresh();                                   // an exercise logged in one session shows in the other too
     window.scrollTo(0, 0);
   }
 
@@ -645,6 +697,8 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
   loadLocal();
   build('gym-a');
   build('gym-b');
+  build('extra-1');
+  build('extra-2');
   show();
   saveLocal();                                       // also shows whether this browser can save at all
   refresh();
