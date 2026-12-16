@@ -51,7 +51,7 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webki
 h1{margin:0;font:700 26px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 #sync{margin:0;font-size:13px;line-height:1.25;color:var(--muted);text-align:right}
 #sync[data-mode="off"]{color:var(--warn)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font:600 18px/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase}
 .tabs a small{font:500 11px/1 var(--body);letter-spacing:.06em;color:var(--muted)}
 .tabs a[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -65,6 +65,9 @@ h1{margin:0;font:700 26px/1 var(--display);letter-spacing:.03em;text-transform:u
 .backup button.plain{background:var(--surface);color:var(--ink)}
 .backup textarea{min-height:70px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:400 14px/1.3 var(--body);padding:8px}
 .backup p{margin:0;font-size:14px;color:var(--muted)}
+.backup-wrap{margin-top:22px}
+.backup-wrap .backup{margin-top:10px}
+.run-tip{margin:0;font-size:14px;color:var(--muted)}
 .part{margin:10px 0 0;font:700 22px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase}
 .part span{color:var(--accent);margin-left:8px}
 .part + .sub{margin-top:-8px}
@@ -113,18 +116,9 @@ details summary{font-size:13px;color:var(--muted);cursor:pointer;width:max-conte
 .block .big{margin:0;font:700 26px/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
 .block ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .block p{margin:4px 0 0}
-.weeks{display:flex;flex-direction:column;gap:4px;margin:8px 0 0;padding:0;list-style:none;font-size:15px;font-variant-numeric:tabular-nums}
-.weeks li{padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
-.weeks li.now{border-color:var(--accent);color:var(--ink);font-weight:600}
-.log .note-in{flex:1 1 0;padding:0 12px;font-size:16px;text-align:left}
-.log .note-in::placeholder{font-size:15px}
 .block .row{margin:6px 0 8px}
 .block .foot{margin-top:6px}
 .block details{margin-top:6px}
-dl{margin:0;display:flex;flex-direction:column;gap:10px}
-dl div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-dt{font:600 18px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase}
-dd{margin:2px 0 0;font-size:15px;max-width:65ch}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
 </style>
 </head>
@@ -140,7 +134,6 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
       <a id="tab-run" role="tab" href="#run"><small>Thu</small>Run</a>
       <a id="tab-gym-b" role="tab" href="#gym-b"><small>Sat</small>Gym B</a>
       <a id="tab-extra" role="tab" href="#extra"><small>More</small>Extra</a>
-      <a id="tab-rules" role="tab" href="#rules"><small>How</small>Rules</a>
     </nav>
   </header>
 
@@ -159,41 +152,23 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
     <section id="p-run" class="panel" role="tabpanel" aria-labelledby="tab-run" hidden>
       <div class="dayhead">
         <h2>Thursday<span>Run</span></h2>
-        <p class="sub">One rule for every week. Only time and heart rate count, so an old watch is fine.</p>
-      </div>
-      <div class="block">
-        <h3>Every Thursday</h3>
-        <p class="big">60 minutes, heart rate under 150</p>
-        <ol>
-          <li>Run by time, not by distance.</li>
-          <li>Over 150: slow down or walk until it drops, then jog again.</li>
-          <li>Same route each week, out and back. Turn around at half time.</li>
-        </ol>
+        <p class="sub">Heart rate under 150 the whole time. Over 150: slow down or walk.</p>
       </div>
       <div class="block">
         <h3 id="run-wk">This week</h3>
         <p class="big" id="run-title"></p>
-        <ul class="weeks" id="run-weeks">
-          <li>Week 1: 40 minutes</li>
-          <li>Week 2: 50 minutes</li>
-          <li>Week 3 and every week after: 60 minutes</li>
-        </ul>
       </div>
       <div class="block" id="run-log">
         <h3>Your run</h3>
         <p class="row"><span class="k">Last</span><span class="v" id="run-last"></span></p>
         <div class="log">
-          <input type="text" id="run-note" class="note-in" maxlength="120" autocomplete="off" placeholder="Where you turned around" aria-label="Where you turned around on this run">
+          <input type="text" id="run-min" class="rep" inputmode="numeric" autocomplete="off" placeholder="minutes" aria-label="Minutes you ran"><span class="x">min</span>
+          <input type="text" id="run-km" class="rep" inputmode="decimal" autocomplete="off" placeholder="distance" aria-label="Distance in km"><span class="x">km</span>
         </div>
-        <div class="foot"><span>On a treadmill: the speed you held under 150.</span><span class="state" id="run-state" aria-live="polite"></span></div>
+        <div class="foot"><span id="run-pace"></span><span class="state" id="run-state" aria-live="polite"></span></div>
         <details><summary>History</summary><ol class="hist" id="run-hist"></ol></details>
       </div>
-      <dl>
-        <div><dt>How you know it works</dt><dd>Type in the spot where you turned around. Same time, same heart rate, a turnaround farther out means you are fitter. No distance reading is needed.</dd></div>
-        <div><dt>Fast running</dt><dd>Not yet. At the 8-week review, if the hour feels easy, short fast rounds get added.</dd></div>
-        <div><dt>Winter air</dt><dd>Evenings are often smoggy in winter. If Thursday evening is bad, run on Saturday around midday and move Gym B to Thursday.</dd></div>
-        <div><dt>Best upgrade</dt><dd>A second run on Sunday or Monday: 30 minutes, same rule. It does more for your fitness than a third gym day.</dd></div>
-      </dl>
+      <p class="run-tip">Take the distance from the same place every time, your watch or the treadmill. Then your runs compare, even if the reading is a little off.</p>
     </section>
 
     <section id="p-gym-b" class="panel" role="tabpanel" aria-labelledby="tab-gym-b" hidden>
@@ -223,41 +198,23 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
       <div class="list" id="list-extra-2"></div>
     </section>
 
-    <section id="p-rules" class="panel" role="tabpanel" aria-labelledby="tab-rules" hidden>
-      <div class="dayhead">
-        <h2>Rules</h2>
-        <p class="sub">The whole method on one screen.</p>
-      </div>
-      <dl>
-        <div><dt>Adding weight</dt><dd>Use the same weight for every set. When every set reaches the top number, go one step heavier next time and start again from the bottom number. The Today line on each card tells you which it is.</dd></div>
-        <div><dt>How hard</dt><dd>Stop 1 to 2 reps before you would fail. On machines the last set can go all the way.</dd></div>
-        <div><dt>First two weeks</dt><dd>2 sets per exercise and stop 3 reps early. After nine months away the muscles come back faster than the tendons.</dd></div>
-        <div><dt>Warm-up</dt><dd>5 minutes of easy movement, then 1 or 2 lighter sets on the first two exercises.</dd></div>
-        <div><dt>What to type</dt><dd>Stack machines: the kg on the plate where the pin sits. Plate machines: the kg on one side. Pull-ups, dips, back extension and knee raises: the extra kg, empty for bodyweight. The labels may not be exact. That is fine, because you only compare a machine with itself.</dd></div>
-        <div><dt>Fixing a mistake</dt><dd>Tap the field and type the right number. Empty all fields of an exercise to remove it. For an earlier day, set Logging for to that date first.</dd></div>
-        <div><dt>Machine taken</dt><dd>Do the next exercise on the list and come back to it. Same exercises every week, so the numbers compare.</dd></div>
-        <div><dt>Where the log lives</dt><dd>Only on this phone, inside this app. No account and no internet needed. Send yourself a backup now and then, so a lost phone does not lose the log.</dd></div>
-        <div><dt>Extra days</dt><dd>The Extra tab has two optional sessions for weeks when you want more. A second easy run still does more for your fitness than either of them.</dd></div>
-        <div><dt>Short on time</dt><dd>Do exercises 1 to 5 and leave.</dd></div>
-        <div><dt>A bad stretch</dt><dd>If most numbers drop two sessions in a row, take one light week: 2 sets, same weights.</dd></div>
-        <div><dt>Food and sleep</dt><dd>Protein 140 to 170 g a day in total, creatine 3 to 5 g daily, 7 hours of sleep or more.</dd></div>
-        <div><dt>Next review</dt><dd>After 8 weeks, look at the log and decide on heavier 5 to 8 rep work or barbell lifts.</dd></div>
-      </dl>
-      <div class="block backup">
-        <h3>Backup</h3>
+    <div id="datebar" class="datebar">
+      <label for="log-date">Logging for</label>
+      <input type="date" id="log-date">
+      <button type="button" id="date-today" hidden>Back to today</button>
+    </div>
+
+    <details class="block backup-wrap">
+      <summary>Backup</summary>
+      <div class="backup">
+        <p>The log is kept only on this phone. Send yourself a backup now and then.</p>
         <p id="backup-info"></p>
         <button type="button" id="backup-send">Send backup</button>
         <textarea id="backup-text" placeholder="To restore: paste a backup here" aria-label="Paste a backup here to restore it"></textarea>
         <button type="button" class="plain" id="backup-restore">Restore from pasted backup</button>
         <p id="backup-msg" aria-live="polite"></p>
       </div>
-    </section>
-
-    <div id="datebar" class="datebar">
-      <label for="log-date">Logging for</label>
-      <input type="date" id="log-date">
-      <button type="button" id="date-today" hidden>Back to today</button>
-    </div>
+    </details>
   </main>
 </div>
 
@@ -434,6 +391,7 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
     try { localStorage.setItem(LS, JSON.stringify({e: E, b: backupAt})); canSave = true; } catch (x) { canSave = false; }
     var sy = document.getElementById('sync');
     sy.textContent = canSave ? 'Saved on this phone' : 'This browser cannot save'; sy.setAttribute('data-mode', canSave ? 'ok' : 'off');
+    drawBackup();
   }
   function lastFor(exId, before) {
     var best = null;
@@ -578,14 +536,12 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
     var rw = weekNo(today()), step = runStep(rw);
     document.getElementById('run-wk').textContent = 'This week · week ' + rw;
     document.getElementById('run-title').textContent = [40, 50, 60][step] + ' minutes';
-    var wk = document.getElementById('run-weeks').children;
-    for (var j = 0; j < wk.length; j++) wk[j].className = j === step ? 'now' : '';
     drawRun();
     drawBackup();
   }
 
   // ---------- tabs
-  var TABS = ['gym-a', 'run', 'gym-b', 'extra', 'rules'];
+  var TABS = ['gym-a', 'run', 'gym-b', 'extra'];
   var BY_DAY = ['gym-a', 'gym-a', 'gym-a', 'run', 'run', 'gym-b', 'gym-b'];   // Sun..Sat: today's or the next session
   function show() {
     var h = (location.hash || '').slice(1);
@@ -594,12 +550,8 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
       document.getElementById('p-' + t).hidden = t !== h;
       document.getElementById('tab-' + t).setAttribute('aria-selected', t === h ? 'true' : 'false');
     });
-    var bar = document.getElementById('datebar'), logs = h !== 'rules';
-    bar.hidden = !logs;
-    if (logs) {                                  // under the day heading in the gym, right above the run note on Thursday
-      var p = document.getElementById('p-' + h);
-      p.insertBefore(bar, h === 'run' ? document.getElementById('run-log') : p.children[1]);
-    }
+    var bar = document.getElementById('datebar'), p = document.getElementById('p-' + h);
+    p.insertBefore(bar, h === 'run' ? document.getElementById('run-log') : p.children[1]);   // under the day heading, or right above the run fields
     refresh();                                   // an exercise logged in one session shows in the other too
     window.scrollTo(0, 0);
   }
@@ -620,39 +572,56 @@ dd{margin:2px 0 0;font-size:15px;max-width:65ch}
     markState(c);
   }
 
-  // ---------- run note: one short text per run, saved in the same log as ex "run"
-  var runNote = document.getElementById('run-note');
+  // ---------- run: minutes and km per run, saved in the same log as ex "run" (reps[0] = minutes, kg = km)
+  var runMin = document.getElementById('run-min'), runKm = document.getElementById('run-km');
   function runRows(before) {
     var rows = [];
-    for (var id in E) if (E[id].ex === 'run' && E[id].note && (!before || E[id].date < before)) rows.push(E[id]);
+    for (var id in E) if (E[id].ex === 'run' && (!before || E[id].date < before)) rows.push(E[id]);
     return rows.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  }
+  function pace(e) {
+    if (!(e.reps[0] > 0) || !(e.kg > 0)) return '';
+    var sec = Math.round(e.reps[0] * 60 / e.kg), r = sec % 60;
+    return Math.floor(sec / 60) + ':' + (r < 10 ? '0' : '') + r + ' per km';
+  }
+  function runText(e) {
+    var p = [];
+    if (e.reps[0] > 0) p.push(fmt(e.reps[0]) + ' min');
+    if (e.kg != null) p.push(fmt(e.kg) + ' km');
+    if (pace(e)) p.push(pace(e));
+    if (e.note) p.push(e.note);
+    return p.join(' \u00b7 ');
   }
   function drawRun() {
     var d = curDate(), e = E[d + '_run'], last = runRows(d)[0];
-    setVal(runNote, e && e.note ? e.note : '');
-    document.getElementById('run-last').textContent = last ? last.note + ' \u00b7 ' + nice(last.date) : 'Nothing logged yet';
+    setVal(runMin, e && e.reps[0] > 0 ? fmt(e.reps[0]) : '');
+    setVal(runKm, e && e.kg != null ? fmt(e.kg) : '');
+    document.getElementById('run-last').textContent = last ? runText(last) + ' \u00b7 ' + nice(last.date) : 'Nothing logged yet';
+    document.getElementById('run-pace').textContent = e ? pace(e) : '';
     document.getElementById('run-state').textContent = e ? (canSave ? 'Saved' : 'Not saved') : '';
     var hist = document.getElementById('run-hist'), rows = runRows();
     hist.textContent = '';
     if (!rows.length) hist.appendChild(el('li', null, 'No entries yet'));
-    rows.slice(0, 8).forEach(function (r) {
+    rows.slice(0, 12).forEach(function (r) {
       var li = el('li');
       li.appendChild(el('span', 'd', nice(r.date)));
-      li.appendChild(el('span', null, r.note));
+      li.appendChild(el('span', null, runText(r)));
       hist.appendChild(li);
     });
   }
-  runNote.addEventListener('input', function () {
-    var d = curDate(), id = d + '_run', note = runNote.value.trim().slice(0, 120);
-    if (!note) {
-      if (!E[id]) return;
+  function onRun() {
+    var d = curDate(), id = d + '_run', min = num(runMin.value), km = num(runKm.value), old = E[id];
+    if (!min && km == null) {
+      if (!old) return;
       delete E[id];
     } else {
-      E[id] = {date: d, ex: 'run', kg: null, reps: [], note: note, t: Date.now()};
+      E[id] = {date: d, ex: 'run', kg: km, reps: min ? [min] : [], note: old ? old.note : '', t: Date.now()};
     }
     saveLocal();
     drawRun();
-  });
+  }
+  runMin.addEventListener('input', onRun);
+  runKm.addEventListener('input', onRun);
 
   // ---------- backup: the whole log as one piece of text he can send to himself
   function drawBackup() {
